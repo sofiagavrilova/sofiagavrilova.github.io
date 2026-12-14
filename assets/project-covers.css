@@ -6,10 +6,19 @@
     0 10px 24px -6px light-dark(#15111a30, #0008);
 }
 
-/* Shared by the card and the opening cover of each case. */
-[data-case="voxfordogs"] { --cover-tint: light-dark(#e9e6f3, #292633); }
-[data-case="devme"] { --cover-tint: light-dark(#eae4d9, #3e372f); }
-[data-case="sip-coffee"] { --cover-tint: light-dark(#dfe8e2, #242f2a); }
+/* The card and opening cover share --cover-background. */
+[data-case="voxfordogs"] {
+  --cover-tint: light-dark(#e9e6f3, #292633);
+  --cover-background: light-dark(var(--cover-tint), #40315f);
+}
+[data-case="devme"] {
+  --cover-tint: light-dark(#eae4d9, #3e372f);
+  --cover-background: light-dark(var(--cover-tint), #393a41);
+}
+[data-case="sip-coffee"] {
+  --cover-tint: light-dark(#dfe8e2, #242f2a);
+  --cover-background: light-dark(var(--cover-tint), #1d3833);
+}
 
 .project-cover {
   position: relative;
@@ -17,7 +26,7 @@
   aspect-ratio: 7 / 5;
   overflow: hidden;
   isolation: isolate;
-  background: var(--cover-tint, var(--project-cover-background));
+  background: var(--cover-background, var(--project-cover-background));
 }
 
 .project-case-media {

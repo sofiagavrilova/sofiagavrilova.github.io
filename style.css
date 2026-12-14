@@ -61,7 +61,7 @@
   align-items: center;
   min-width: 0;
   padding: clamp(1rem, 2.8vw, 2.8rem);
-  background: var(--cover-tint, var(--case-panel));
+  background: var(--cover-background, var(--case-panel));
 }
 
 .case-cover > * { box-shadow: var(--screen-shadow); }
