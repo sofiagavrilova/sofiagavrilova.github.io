@@ -380,9 +380,9 @@ export function renderCase(project, nextProject, base) {
   <meta name="theme-color" content="#f4f4f2">
   <meta name="description" content="${escapeHtml(description)}">
   <title>${safeTitle} — Софья Гаврилова</title>${renderSocialTags(project, base)}${themeScript}
-  <link rel="stylesheet" href="assets/project-covers.css">
+  <link rel="stylesheet" href="assets/project-covers.css?v=2">
   <link rel="stylesheet" href="home.css">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=2">
   <link rel="stylesheet" href="header-concept.css">${themeStyles}
   <link rel="stylesheet" href="case-viewer.css">
   <script src="motion.js" defer></script>
