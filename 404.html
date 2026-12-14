@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <base href="/">
+  <script>
+    if (location.protocol === "file:") document.querySelector("base").href = "./index.html";
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#161615">
+  <meta name="theme-color" content="#f4f4f2">
+  <title>404 — Страница не найдена · Софья Гаврилова</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <script src="theme.js"></script>
+  <link rel="stylesheet" href="home.css">
+  <link rel="stylesheet" href="header-concept.css">
+  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="404.css">
+  <script src="motion.js" defer></script>
+  <script src="header-concept.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header-inner frame grid">
+      <a class="wordmark" href="index.html" aria-label="Софья Гаврилова, главная"><span>Софья Гаврилова</span></a>
+      <nav class="site-nav" aria-label="Главное меню">
+        <a href="index.html#work"><span>Кейсы</span></a>
+        <a href="index.html#experience"><span>Опыт</span></a>
+        <a href="index.html#process"><span>Как я работаю</span></a>
+        <a href="index.html#about"><span>Обо мне</span></a>
+        <a href="#contact"><span>Контакты</span></a>
+        <a href="assets/resume.pdf" download="Софья Гаврилова — резюме.pdf" aria-label="Скачать резюме в PDF"><span>Резюме ↓</span></a>
+      </nav>
+      <details class="theme-picker" hidden>
+        <summary aria-label="Тема оформления" aria-describedby="theme-current">
+          <span class="theme-icon" aria-hidden="true"></span>
+          <span class="theme-chevron" aria-hidden="true"></span>
+          <span class="theme-visually-hidden" id="theme-current"></span>
+        </summary>
+        <fieldset class="theme-options">
+          <legend class="theme-visually-hidden">Тема оформления</legend>
+          <label><input type="radio" name="theme" value="system" checked><span class="theme-option-label">Как в системе</span><span class="theme-check" aria-hidden="true">✓</span></label>
+          <label><input type="radio" name="theme" value="light"><span class="theme-option-label">Светлая</span><span class="theme-check" aria-hidden="true">✓</span></label>
+          <label><input type="radio" name="theme" value="dark"><span class="theme-option-label">Тёмная</span><span class="theme-check" aria-hidden="true">✓</span></label>
+        </fieldset>
+      </details>
+      <details class="mobile-nav">
+        <summary aria-label="Меню"><span class="mobile-nav-icon" aria-hidden="true"></span></summary>
+        <nav aria-label="Главное меню">
+          <a href="index.html#work"><span>Кейсы</span><span class="mobile-nav-index" aria-hidden="true">01</span></a>
+          <a href="index.html#experience"><span>Опыт</span><span class="mobile-nav-index" aria-hidden="true">02</span></a>
+          <a href="index.html#process"><span>Как я работаю</span><span class="mobile-nav-index" aria-hidden="true">03</span></a>
+          <a href="index.html#about"><span>Обо мне</span><span class="mobile-nav-index" aria-hidden="true">04</span></a>
+          <a href="#contact"><span>Контакты</span><span class="mobile-nav-index" aria-hidden="true">05</span></a>
+          <a href="assets/resume.pdf" download="Софья Гаврилова — резюме.pdf" aria-label="Скачать резюме в PDF"><span>Резюме ↓</span><span class="mobile-nav-index" aria-hidden="true">06</span></a>
+        </nav>
+      </details>
+    </div>
+    <span class="site-header-progress" aria-hidden="true"></span>
+  </header>
+  <main class="frame grid missing">
+    <p class="missing-code">404</p>
+    <div class="missing-copy">
+      <h1>Страница<br>не найдена</h1>
+      <a class="hero-link" href="index.html"><span aria-hidden="true">←</span> На главную</a>
+    </div>
+  </main>
+</body>
+</html>

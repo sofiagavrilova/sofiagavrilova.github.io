@@ -1,0 +1,15 @@
+/work/
+/sketch/
+/preview.html
+/header-concept.html
+/header-concept-v2.*
+/index — копия.html
+
+*.log
+node_modules/
+.env
+.env.*
+!.env.example
+Thumbs.db
+Desktop.ini
+.DS_Store

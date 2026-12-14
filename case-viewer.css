@@ -1,0 +1,159 @@
+/* The button overlays the screenshot without changing the device or gallery grid. */
+.case-shot-plate, .case-cover, .case-cover > .case-phone-screen { position: relative; }
+.shot-open, .case-diagram-preview { -webkit-tap-highlight-color: transparent; }
+.case-cover > .shot-open, .shot-open {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  color: var(--ink);
+  cursor: zoom-in;
+}
+.shot-open:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.shot-open svg {
+  position: absolute;
+  right: .6rem;
+  top: .6rem;
+  width: 2rem;
+  height: 2rem;
+  padding: .4rem;
+  background: var(--paper);
+  border: 1px solid var(--cover-edge);
+}
+@media (hover: hover) and (pointer: fine) {
+  .shot-open:not(:hover, :focus-visible) svg { opacity: 0; }
+}
+.shot-open:is(:hover, :focus-visible) svg { background: var(--ink); color: var(--paper); }
+.case-cover--pair .shot-open:not(:hover, :focus-visible) svg { opacity: 0; }
+.case-cover--pair .shot-open:focus-visible { outline-offset: -3px; border-radius: 12% / 6%; }
+
+/* Use the padding above grouped phones so the icon never hides their controls. */
+.case-chapter:is(.case-chapter--pair, .case-chapter--trio):not(.case-chapter--asymmetric) .shot-open svg {
+  inset: 0 0 auto auto;
+  width: 1.375rem;
+  height: 1.375rem;
+  border: none;
+  padding: .18rem;
+  background: transparent;
+  color: var(--muted);
+}
+
+html:has(.case-viewer[open]) { overflow: hidden; }
+.case-viewer {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  border: none;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  background: var(--paper);
+  color: var(--ink);
+  overflow: hidden;
+  overscroll-behavior: contain;
+  user-select: none;
+  --rail: clamp(3.75rem, 6vw, 6rem);
+}
+.case-viewer::backdrop { background: var(--paper); }
+.case-viewer[open] {
+  display: grid;
+  grid-template-columns: var(--rail) minmax(0, 1fr) var(--rail);
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  align-items: center;
+}
+.viewer-header {
+  grid-area: 1 / 1 / 2 / -1;
+  display: flex;
+  align-items: center;
+  gap: clamp(.75rem, 2vw, 2rem);
+  margin-inline: var(--gutter);
+  padding-block: .5rem;
+  border-bottom: 1px solid var(--rule);
+}
+.viewer-title { font: 500 clamp(.875rem, 1.5vw, 1.25rem)/1.2 var(--heading); }
+.viewer-count, .viewer-caption { font-size: .9375rem; color: var(--muted); }
+.viewer-count, .viewer-tools .viewer-reset { font-variant-numeric: tabular-nums; }
+.case-viewer button {
+  display: grid;
+  place-items: center;
+  flex: none;
+  padding: 0;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  font: 500 .875rem var(--display);
+  border: none;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.case-viewer button[hidden] { display: none; }
+.case-viewer button:disabled { opacity: .35; cursor: default; }
+.case-viewer button:focus-visible { outline: 2px solid currentColor; outline-offset: -2px; }
+@media (hover: hover) {
+  .case-viewer button:enabled:hover { background: var(--ink); color: var(--paper); }
+}
+.viewer-close { margin-left: auto; }
+.viewer-stage {
+  grid-area: 2 / 2;
+  position: relative;
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+  touch-action: none;
+}
+.viewer-art {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  cursor: zoom-in;
+  box-shadow: var(--screen-shadow);
+}
+.viewer-art img { display: block; width: 100%; height: auto; }
+.viewer-art.is-phone, .viewer-art.is-phone img { border-radius: 12% / 5.55%; }
+.viewer-stage.is-zoomed .viewer-art { cursor: grab; }
+.viewer-stage.is-zoomed:active .viewer-art { cursor: grabbing; }
+.viewer-prev, .viewer-next { justify-self: center; }
+.viewer-prev { grid-area: 2 / 1; }
+.viewer-next { grid-area: 2 / 3; }
+.viewer-caption {
+  grid-area: 3 / 1 / 4 / -1;
+  margin-inline: var(--gutter);
+  padding: 1.25rem 16rem 1.25rem 0;
+  border-top: 1px solid var(--rule);
+  text-wrap: pretty;
+}
+.viewer-tools {
+  grid-area: 3 / 2 / 4 / -1;
+  display: flex;
+  justify-self: end;
+  align-items: center;
+  margin-right: var(--gutter);
+}
+.viewer-tools .viewer-reset { min-width: 3.75rem; }
+.viewer-play { margin-right: .75rem; }
+@media (width <= 720px) {
+  .case-viewer[open] {
+    grid-template-columns: 3.5rem minmax(0, 1fr) 3.5rem;
+    grid-template-rows: auto minmax(0, 1fr) auto auto;
+  }
+  .viewer-header { padding-block: .25rem; }
+  .viewer-stage { grid-column: 1 / -1; }
+  .viewer-caption { padding: .65rem 0 0; font-size: .875rem; text-align: center; }
+  .viewer-prev, .viewer-next, .viewer-tools { grid-row: 4; margin: .25rem 0; }
+  .viewer-tools { grid-column: 2; justify-self: center; }
+  .viewer-play { margin-right: 0; }
+}
+@media (height <= 480px) {
+  .viewer-header { padding-block: 0; }
+  .viewer-caption { font-size: .8125rem; padding-block: .25rem; }
+  .viewer-prev, .viewer-next, .viewer-tools { margin-block: 0; }
+}
