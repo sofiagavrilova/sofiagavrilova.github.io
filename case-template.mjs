@@ -52,7 +52,7 @@ export function renderDiagramPage(shot) {
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
   <title>${escapeHtml(shot.caption)}</title>
-  <link rel="stylesheet" href="home.css">
+  <link rel="stylesheet" href="home.css?v=6">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="header-concept.css">
   <script src="motion.js" defer></script>
@@ -295,7 +295,7 @@ export function renderCase(project, nextProject, base) {
   const { slug, type, caseType, title, description, caseCover, coverCompanion, screenDevice, summary, chapters, outcome, externalLink } = project;
   const showThemePicker = project.enableTheme === true;
   const darkThemeColor = showThemePicker ? '\n  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#161615">' : "";
-  const themeScript = showThemePicker ? '\n  <script src="theme.js"></script>' : "";
+  const themeScript = showThemePicker ? '\n  <script src="theme.js?v=2"></script>' : "";
   const themeStyles = showThemePicker ? '\n  <link rel="stylesheet" href="theme.css">' : "";
   const safeTitle = escapeHtml(title);
   const facts = `<span>${period(project)}</span><span>${escapeHtml(project.status)}</span>`;
@@ -381,14 +381,14 @@ export function renderCase(project, nextProject, base) {
   <meta name="description" content="${escapeHtml(description)}">
   <title>${safeTitle} — Софья Гаврилова</title>${renderSocialTags(project, base)}${themeScript}
   <link rel="stylesheet" href="assets/project-covers.css?v=2">
-  <link rel="stylesheet" href="home.css">
+  <link rel="stylesheet" href="home.css?v=6">
   <link rel="stylesheet" href="style.css?v=2">
   <link rel="stylesheet" href="header-concept.css">${themeStyles}
-  <link rel="stylesheet" href="case-viewer.css">
+  <link rel="stylesheet" href="case-viewer.css?v=2">
   <script src="motion.js" defer></script>
-  <script src="case-toc.js" defer></script>
+  <script src="case-toc.js?v=4" defer></script>
   <script src="header-concept.js" defer></script>${sequencePlayer}
-  <script src="case-viewer.js" defer></script>${player}
+  <script src="case-viewer.js?v=2" defer></script>${player}
 </head>
 <body class="case-page" id="top" data-case="${slug}">
   <a class="skip-link" href="#case-content">К содержанию кейса</a>

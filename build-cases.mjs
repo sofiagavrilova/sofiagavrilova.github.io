@@ -82,8 +82,8 @@ pages.push({
   <meta name="theme-color" content="#f4f4f2">
   <title>404 — Страница не найдена · Софья Гаврилова</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <script src="theme.js"></script>
-  <link rel="stylesheet" href="home.css">
+  <script src="theme.js?v=2"></script>
+  <link rel="stylesheet" href="home.css?v=6">
   <link rel="stylesheet" href="header-concept.css">
   <link rel="stylesheet" href="theme.css">
   <link rel="stylesheet" href="404.css">

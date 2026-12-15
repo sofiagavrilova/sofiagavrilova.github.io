@@ -31,6 +31,11 @@
     const current = picker.querySelector("#theme-current");
     const options = [...picker.querySelectorAll('input[name="theme"]')];
 
+    function closePicker() {
+      picker.open = false;
+      trigger.focus({ preventScroll: true });
+    }
+
     function updatePicker() {
       for (const option of options) {
         option.checked = option.value === preference;
@@ -54,11 +59,19 @@
       }
     });
 
+    picker.addEventListener("click", (event) => {
+      if (options.includes(event.target)) requestAnimationFrame(closePicker);
+    });
     picker.addEventListener("keydown", (event) => {
-      if (event.key !== "Escape" || !picker.open) return;
-      event.preventDefault();
-      picker.open = false;
-      trigger.focus();
+      if (!picker.open) return;
+      if (event.key === "Escape") {
+        event.preventDefault();
+        closePicker();
+      }
+      if (event.key === "Enter" && options.includes(event.target)) {
+        event.preventDefault();
+        event.target.click();
+      }
     });
     picker.addEventListener("focusout", (event) => {
       if (event.relatedTarget && !picker.contains(event.relatedTarget)) picker.open = false;

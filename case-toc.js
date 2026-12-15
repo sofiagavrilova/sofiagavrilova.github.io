@@ -45,12 +45,21 @@
     if (menu.open && !menu.contains(event.target)) menu.open = false;
   });
   list.addEventListener("click", event => {
-    if (!event.target.closest("a")) return;
-    // Keep the link visible until the browser follows its fragment.
-    requestAnimationFrame(() => { menu.open = false; });
-  });
-  document.addEventListener("focusin", event => {
-    if (!menu.contains(event.target)) menu.open = false;
+    if (event.defaultPrevented || event.button !== 0 || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    const link = event.target.closest("a");
+    const section = sections[links.indexOf(link)];
+    if (!section) return;
+
+    event.preventDefault();
+    if (location.hash !== link.hash) history.pushState(null, "", link.hash);
+    if (event.detail === 0) {
+      section.tabIndex = -1;
+      section.focus({ preventScroll: true });
+    }
+    window.scrollTo({
+      top: scrollY + section.getBoundingClientRect().top - header.offsetHeight - nav.offsetHeight,
+    });
+    menu.open = false;
   });
   document.addEventListener("keydown", event => {
     if (event.key === "Escape" && menu.open) {

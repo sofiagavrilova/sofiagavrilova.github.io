@@ -38,6 +38,7 @@
   get("title").textContent = document.querySelector("#case-title").textContent;
   const stage = get("stage");
   const play = get("play");
+  const swipeMotion = window.matchMedia("(width <= 720px) and (prefers-reduced-motion: no-preference)");
   const slides = [];
   let index = 0;
   let opener, art, image, sequence, playing;
@@ -128,7 +129,17 @@
     }
   }
 
-  function show(next) {
+  function animateSwipe(previous, direction) {
+    const distance = stage.clientWidth * direction;
+    const position = offset => `calc(-50% + ${offset}px) -50%`;
+    const timing = { duration: 260, easing: "cubic-bezier(.22, .61, .36, 1)" };
+    previous.inert = true;
+    previous.animate({ translate: ["-50% -50%", position(-distance)] }, timing).onfinish = () => previous.remove();
+    art.animate({ translate: [position(distance), "-50% -50%"] }, timing);
+  }
+
+  function show(next, swipeDirection = 0) {
+    const previous = swipeDirection ? art : null;
     lastTap = null;
     pointers.clear();
     sequence?.(false);
@@ -151,7 +162,8 @@
     image.loading = "eager";
     image.src = src;
     art.append(image);
-    stage.replaceChildren(art);
+    if (previous) stage.replaceChildren(previous, art);
+    else stage.replaceChildren(art);
     get("count").textContent = String(index + 1).padStart(2, "0") + " / " + slides.length;
     get("caption").textContent = caption;
     const playable = source.dataset.animation || source.dataset.sequence;
@@ -178,6 +190,7 @@
     }
     playback(false);
     fit();
+    if (previous) animateSwipe(previous, swipeDirection);
   }
 
   new ResizeObserver(fit).observe(stage);
@@ -272,7 +285,9 @@
     if (moved || Math.hypot(dx, dy) > 6) {
       lastTap = null;
       if (scale === 1 && Math.abs(dx) > 44 && Math.abs(dx) > Math.abs(dy) * 1.4) {
-        show(index + (dx < 0 ? 1 : -1));
+        const direction = dx < 0 ? 1 : -1;
+        const animate = event.pointerType === "touch" && swipeMotion.matches && slides.length > 1;
+        show(index + direction, animate ? direction : 0);
       }
       return;
     }
