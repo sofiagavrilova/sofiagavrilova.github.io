@@ -187,7 +187,7 @@ export function renderSiteHeader(home = "index.html", { showThemePicker = false 
   ];
   const links = (mobile) => sections.map(([id, label], index) => {
     const number = mobile ? `<span class="mobile-nav-index" aria-hidden="true">0${index + 1}</span>` : "";
-    if (id === "resume") return `<a href="assets/resume.pdf" download="Софья Гаврилова — резюме.pdf" aria-label="Скачать резюме в PDF"><span>${label}</span>${number}</a>`;
+    if (id === "resume") return `<a href="assets/resume.pdf" download="Софья Гаврилова UX-UI.pdf" aria-label="Скачать резюме в PDF"><span>${label}</span>${number}</a>`;
     const target = id === "contact" ? "#contact" : `${home}#${id}`;
     return `<a href="${target}"><span>${label}</span>${number}</a>`;
   });
@@ -230,7 +230,7 @@ export function renderSiteFooter() {
         <li><a class="contact-link reveal" href="https://t.me/gavrilova_ss"><span>Telegram</span></a></li>
         <li><a class="contact-link reveal" href="mailto:${email}"><span>Почта</span></a></li>
         <li><a class="contact-link reveal" href="https://www.behance.net/gavrilova_ss"><span>Behance</span></a></li>
-        <li><a class="contact-link reveal" href="assets/resume.pdf" download="Софья Гаврилова — резюме.pdf"><span>Резюме <small>PDF ↓</small></span></a></li>
+        <li><a class="contact-link reveal" href="assets/resume.pdf" download="Софья Гаврилова UX-UI.pdf"><span>Резюме <small>PDF ↓</small></span></a></li>
       </ul>
       <div class="contact-note">
         <span class="contact-note-avatar">
