@@ -599,6 +599,10 @@ section[id], footer[id] { scroll-margin-block-start: 1rem; }
     padding: .5rem 0;
   }
   .contact-credit { padding-right: 3.5rem; }
+  .back-top {
+    right: calc(1.5rem + env(safe-area-inset-right));
+    bottom: calc(1.5rem + env(safe-area-inset-bottom));
+  }
 }
 
 @media (width < 1024px) {

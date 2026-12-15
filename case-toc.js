@@ -42,8 +42,12 @@
     list.scrollTop = links[current].offsetTop - (list.clientHeight - links[current].offsetHeight) / 2;
   });
   document.addEventListener("click", event => {
-    if (!menu.open || menu.querySelector("summary").contains(event.target)) return;
-    if (!menu.contains(event.target) || event.target.closest("a")) menu.open = false;
+    if (menu.open && !menu.contains(event.target)) menu.open = false;
+  });
+  list.addEventListener("click", event => {
+    if (!event.target.closest("a")) return;
+    // Keep the link visible until the browser follows its fragment.
+    requestAnimationFrame(() => { menu.open = false; });
   });
   document.addEventListener("focusin", event => {
     if (!menu.contains(event.target)) menu.open = false;

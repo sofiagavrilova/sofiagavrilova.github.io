@@ -135,6 +135,9 @@ button, a, .theme-picker summary { -webkit-tap-highlight-color: light-dark(#1112
     grid-template-columns: minmax(0, 1fr) max-content max-content;
   }
   .theme-picker { grid-column: 2; }
-  .site-header-inner:has(.theme-picker:not([hidden])) .mobile-nav { grid-column: 3; }
+  .site-header-inner:has(.theme-picker:not([hidden])) .mobile-nav {
+    grid-column: 3;
+    margin-inline-start: .375rem;
+  }
   .mobile-nav summary { border-color: var(--control-edge); }
 }
