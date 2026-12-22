@@ -227,9 +227,9 @@ export function renderSiteFooter() {
   return `<footer class="contact" id="contact">
     <div class="contact-inner frame grid">
       <ul class="contact-list" role="list" aria-label="Контакты">
-        <li><a class="contact-link reveal" href="https://t.me/gavrilova_ss"><span>Telegram</span></a></li>
+        <li><a class="contact-link reveal" href="https://t.me/gavrilova_ss" target="_blank" rel="noopener"><span>Telegram</span></a></li>
         <li><a class="contact-link reveal" href="mailto:${email}"><span>Почта</span></a></li>
-        <li><a class="contact-link reveal" href="https://www.behance.net/gavrilova_ss"><span>Behance</span></a></li>
+        <li><a class="contact-link reveal" href="https://www.behance.net/gavrilova_ss" target="_blank" rel="noopener"><span>Behance</span></a></li>
         <li><a class="contact-link reveal" href="assets/resume.pdf" download="Софья Гаврилова UX-UI.pdf"><span>Резюме <small>PDF ↓</small></span></a></li>
       </ul>
       <div class="contact-note">
@@ -240,7 +240,7 @@ export function renderSiteFooter() {
           <p class="meta contact-note-name">Софья</p>
           <p>Рассматриваю работу в команде и отдельные проекты. Могу работать удалённо или в Москве. Мне удобнее всего общаться в Telegram.</p>
           <div class="contact-telegram">
-            <a href="https://t.me/gavrilova_ss">@gavrilova_ss</a>
+            <a href="https://t.me/gavrilova_ss" target="_blank" rel="noopener">@gavrilova_ss</a>
             <button type="button" hidden>Скопировать ник</button>
             <span role="status"></span>
           </div>
@@ -364,7 +364,7 @@ export function renderCase(project, nextProject, base) {
       throw new Error(`Недопустимый адрес внешней ссылки для ${slug}.`);
     }
     external = `
-      <a href="${escapeHtml(url.href)}">${escapeHtml(externalLink.label)} <span aria-hidden="true">↗</span></a>`;
+      <a href="${escapeHtml(url.href)}" target="_blank" rel="noopener">${escapeHtml(externalLink.label)} <span aria-hidden="true">↗</span></a>`;
   }
 
   return `<!doctype html>
